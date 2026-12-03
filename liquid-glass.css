@@ -1,0 +1,71 @@
+/* Local Liquid Glass concept */
+:root{
+  --glass-edge:rgba(240,253,250,.32);
+  --glass-sheen:inset 0 1px 0 #f0fdfa42,inset 0 -1px 0 #7de3f419,0 12px 30px -20px #040b10;
+}
+.top{
+  top:calc(env(safe-area-inset-top,0px) + 10px);
+  width:calc(100% - 24px);max-width:1180px;margin:10px auto 0;
+  border:1px solid var(--glass-edge);border-radius:26px;
+  background:linear-gradient(155deg,rgba(125,227,244,.19),rgba(4,11,16,.68) 81%);
+  box-shadow:var(--glass-sheen),0 16px 36px -24px #040b10;
+  -webkit-backdrop-filter:blur(19px) saturate(155%);
+  backdrop-filter:blur(19px) saturate(155%);
+}
+.top .wrap{padding-block:8px}
+.top::after{inset:auto 16px 0;border-radius:4px}
+.btn-main{
+  border-color:#7de3f485;color:var(--on-accent);
+  background:linear-gradient(160deg,var(--accent-strong),var(--accent) 72%,var(--accent));
+  box-shadow:inset 0 1px 0 #fff8,0 8px 18px -12px #040b10;
+}
+.btn-main:hover{background:var(--accent-strong)}
+:is(.btn-ghost,.catalog-index a,.copy){
+  background:linear-gradient(155deg,#f0fdfa26,#7de3f412 78%);
+  border-color:var(--glass-edge);box-shadow:var(--glass-sheen);
+}
+:is(.btn-ghost,.catalog-index a,.copy):is(:hover,:focus-visible){
+  background:linear-gradient(155deg,#7de3f43d,#2dd4bf26);border-color:#7de3f49c;
+}
+.work-showcase{
+  background:linear-gradient(155deg,#163d46,#112d36 32%,#081820 82%);
+  border-color:var(--glass-edge);border-radius:30px;
+  box-shadow:var(--glass-sheen),0 32px 64px -36px #040b10;
+}
+.work-controls{
+  display:inline-flex;max-width:100%;gap:3px;padding:4px;
+  border:1px solid var(--line);border-radius:22px;background:rgba(4,11,16,.52);
+}
+.work-controls button{
+  border:1px solid transparent;border-radius:17px;padding:6px 12px;
+  transition:background .22s,border-color .22s,color .22s;
+}
+.work-controls button[aria-pressed="true"]{
+  color:var(--fg-strong);border-color:var(--glass-edge);
+  background:linear-gradient(155deg,#7de3f43b,#2dd4bf21);box-shadow:var(--glass-sheen);
+}
+:is(.svc,.case,.cc,.faq details,.support .wrap>div,.bot-scenario){
+  box-shadow:inset 0 1px 0 #f0fdfa1c;
+}
+.site-footer{
+  border-top:1px solid rgba(125,227,244,.24);
+  background:linear-gradient(180deg,rgba(32,69,82,.48),rgba(15,35,43,.5));
+  box-shadow:inset 0 1px 0 rgba(240,253,250,.06);
+  -webkit-backdrop-filter:blur(16px) saturate(145%);
+  backdrop-filter:blur(16px) saturate(145%);
+  padding-block:clamp(16px,2.4vw,25px);
+  text-align:center;
+}
+.glass-credit{color:var(--muted)}
+@media(max-width:760px){
+  .top{width:calc(100% - 16px);border-radius:20px}
+  .top .wrap:has(.mobile-works){gap:8px;width:calc(100% - 20px)}
+  .top .btn{padding-inline:10px}
+  .work-controls button{padding-inline:8px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .top{background:#10242e}
+}
+@media(prefers-reduced-transparency:reduce){
+  :is(.top,.site-footer){background:#10242e;backdrop-filter:none;-webkit-backdrop-filter:none}
+}
